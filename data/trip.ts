@@ -39,7 +39,7 @@ export const trip = {
     { direction: "오는 편", date: "2027-01-31", airline: "Asiana Airlines", flightNumber: "OZ602", aircraft: "Airbus A380-800", departure: { time: "10:20", airport: "SYD", terminal: "T1", city: "시드니" }, arrival: { time: "19:00", airport: "ICN", terminal: "T2", city: "서울", nextDay: false }, duration: "10시간 40분" },
   ],
   domesticFlights: [
-    { direction: "멜버른으로", date: "2027-01-25", status: "예약 확인", airline: "Jetstar", flightNumber: "JQ521", bookingReference: "UMH4WS", aircraft: "Airbus A320-200", departure: { time: "15:15", airport: "SYD", terminal: "T2", city: "시드니" }, arrival: { time: "16:50", airport: "MEL", terminal: "T4", city: "멜버른 · 툴라마린" }, duration: "1시간 35분", note: "공유한 1인 예약 화면 기준 · 위탁수하물 미확인 · 탑승구 미정" },
+    { direction: "멜버른으로", date: "2027-01-25", status: "예약 확인", airline: "Jetstar", flightNumber: "JQ521", bookingReference: "", aircraft: "Airbus A320-200", departure: { time: "15:15", airport: "SYD", terminal: "T2", city: "시드니" }, arrival: { time: "16:50", airport: "MEL", terminal: "T4", city: "멜버른 · 툴라마린" }, duration: "1시간 35분", note: "공유한 1인 예약 화면 기준 · 위탁수하물 미확인 · 탑승구 미정" },
     { direction: "시드니로", date: "2027-01-30", status: "예약 확인", airline: "Jetstar", flightNumber: "JQ524", bookingReference: "", aircraft: "Airbus A320-200", departure: { time: "16:45", airport: "MEL", terminal: "T4", city: "멜버른 · 툴라마린" }, arrival: { time: "18:10", airport: "SYD", terminal: "T2", city: "시드니" }, duration: "1시간 25분", note: "현준 귀환편 · 좌석 7B (표준) · 기내 수하물 7kg · 위탁수하물 20kg · 탑승구 미정" },
   ],
   images: {

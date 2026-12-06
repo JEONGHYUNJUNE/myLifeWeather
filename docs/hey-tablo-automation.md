@@ -135,3 +135,9 @@ python3 scripts/import-hey-tablo.py --source /absolute/path/to/bundle --episode 
 - 전체 대본과 따라 읽기는 사용자 자막 제공 후 추가. 번들은 형제 디렉터리 `Hey-Tablo-Ep49`. 전체 자료 복사는 유지하며 HTML 저장 버튼은 추가하지 않았다.
 - Spotify 공식 목록에서 49회 `1K68XAgKd6Yc7R33mHnwQ0` 확인. 시간 이동·실제 재생은 미검증.
 - 테스트 34개 및 빌드 통과. 390px iframe 화면에서 가로 넘침 없음, 학습표·검색·번역 전환·전체 복사 성공 확인.
+
+## minasue way 6회 예비 노트 (2026-12-06)
+- 사용자 요청으로 누락된 12월 3일 회차 `the Mina Sue lore…` / `1000% 솔직한 미나수의 무물`을 등록했다. 공식 YouTube `QnNFrRyZK9E`, Spotify `1rdxPDUEy7GbOqG7XQr3WD` 제목 일치 확인.
+- 공식 챕터 기반 영한 미리보기와 듣기 목차 22개, 주제 관련 추가 표현 15개·단어 15개, 창작 예문·번역, 퀴즈 5개. 실제 발언 목록으로 표시하지 않는다. 전체 대본·따라 읽기는 사용자 자막 제공 후 추가.
+- 번들 `Mina-Sue-Ep6`. 기존 타블로 자동화 범위는 변경하지 않았다. Spotify 실제 재생·시각 정렬 미검증.
+- 테스트 34개 및 빌드 통과. 390px iframe 모바일 화면에서 가로 넘침 없음, 전체 복사 성공 확인.

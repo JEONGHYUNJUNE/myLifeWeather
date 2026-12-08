@@ -33,5 +33,11 @@
     "timestampVerified": false,
     "verifiedAt": "2026-12-01",
     "verification": "공식 Spotify 프로그램에서 49회 제목 일치 확인. 시간 이동 및 실제 재생 미검증."
+  },
+  "50": {
+    "episodeId": "2aYNWZnv32eobLJJ2sdHRO",
+    "timestampVerified": false,
+    "verifiedAt": "2026-12-08",
+    "verification": "공식 Spotify 프로그램에서 50회 제목과 공식 챕터 일치 확인. 시간 이동·실제 재생 미검증."
   }
 }

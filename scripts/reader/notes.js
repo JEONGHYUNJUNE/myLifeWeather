@@ -53,7 +53,7 @@
   function source(item) {
     const line=el('div',undefined,'notes-source');
     if(/^https:\/\/www.youtube.com\/watch\?/.test(item.youtube||'')){const a=el('a','영상에서 듣기 ↗');a.href=item.youtube;a.target='_blank';a.rel='noopener noreferrer';line.append(a);}
-    if(/^\/hey-tablo\/(?:minasue-way\/)?\d+$/.test(item.episodePath||'')){const a=el('a',item.source||'회차 보기');a.href=item.episodePath+'#vocab';line.append(a);}
+    if(/^\/hey-tablo\/(?:(?:minasue-way|in-your-dreams)\/)?\d+$/.test(item.episodePath||'')){const a=el('a',item.source||'회차 보기');a.href=item.episodePath+'#vocab';line.append(a);}
     return line;
   }
   async function remove(row,node) {

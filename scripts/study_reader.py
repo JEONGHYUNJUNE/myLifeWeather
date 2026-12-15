@@ -46,7 +46,10 @@ def add_reader(page, episode, video_id, root, show="hey-tablo"):
     # Keep the fixed dock outside main; the entry button belongs above the study toolbar.
     intro, dock = markup.split('<section id="reader-dock"', 1)
     script = (asset / 'vendor/supabase-2.108.2.js').read_text() + '\n' + (asset / 'reader-cloud.js').read_text() + '\n' + (asset / 'reader-core.js').read_text() + '\n' + (asset / 'reader.js').read_text().replace('READER_CONFIG', json.dumps(config))
-    notes_config = {'youtube': video_id, 'source': ('Hey Tablo' if show == 'hey-tablo' else 'minasue way') + f' · {episode}회', 'episodePath': ('/hey-tablo/' if show == 'hey-tablo' else '/hey-tablo/minasue-way/') + str(episode)}
+    show_titles = {'hey-tablo': 'Hey Tablo', 'minasue-way': 'minasue way', 'in-your-dreams': 'In Your Dreams'}
+    base = '/hey-tablo' if show == 'hey-tablo' else '/hey-tablo/' + show
+    label = f'노트 {episode}' if show == 'in-your-dreams' else f'{episode}회'
+    notes_config = {'youtube': video_id, 'source': show_titles[show] + ' · ' + label, 'episodePath': base + '/' + str(episode)}
     script += '\nwindow.EnglishNotesConfig=' + json.dumps(notes_config) + ';\nwindow.EnglishNotesExamples=' + (asset / 'notes-examples.json').read_text() + ';\n' + (asset / 'notes.js').read_text()
     page = page.replace('<nav class="toolbar"', '<!--READER-START-->' + intro + '<!--READER-END--><nav class="toolbar"', 1)
     page = page.replace('</body>', '<!--READER-START-->' + style + '<section id="reader-dock"' + dock + '<script>' + script + '</script><!--READER-END--></body>')
@@ -55,7 +58,7 @@ def add_reader(page, episode, video_id, root, show="hey-tablo"):
 
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
-    for show in ('hey-tablo', 'minasue-way'):
+    for show in ('hey-tablo', 'minasue-way', 'in-your-dreams'):
         manifest = root / f'data/{show}/episodes.json'
         if not manifest.exists():
             continue

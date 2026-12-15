@@ -1,0 +1,13 @@
+import ShowTabs from '../ShowTabs';
+import type { Metadata } from 'next';
+import episodes from '@/data/in-your-dreams/episodes.json';
+import playback from '@/data/in-your-dreams/playback.json';
+const audio: Record<string, { episodeId: string }> = playback;
+import '../study.css';
+import RefreshButton from '../RefreshButton';
+export const metadata: Metadata = { title: 'In Your Dreams 영어 노트', robots: { index: false, follow: false } };
+export default function InYourDreamsPage() {
+ return <main className="tablo-home"><header><p className="tablo-kicker">LISTEN · READ · SPEAK</p><h1>In Your Dreams<br/>영어 노트</h1><p className="tablo-intro">Owen Thiele와 게스트의 대화를 영어로 만나요.<br/>한 회차씩 듣고, 읽고, 내 이야기로 말해 보세요.</p></header>
+ <ShowTabs current="/hey-tablo/in-your-dreams" />
+ <div className="tablo-list-tools"><a className="tablo-refresh" href="/hey-tablo/my-notes">내 단어장</a><RefreshButton /></div><section aria-label="에피소드 목록" className="tablo-episodes">{[...episodes].sort((a,b)=>b.number-a.number).map(ep=><article key={ep.number}><div className="tablo-card-top"><span>NOTE {ep.number}</span><span className="tablo-badge">{ep.pairs ? '영한 학습본' : '자막 준비 중'}</span></div><h2><a href={`/hey-tablo/in-your-dreams/${ep.number}`}>{ep.titleKo}</a></h2><p className="tablo-original">{ep.title}</p><p className="tablo-description">{ep.description}</p>{ep.pairs > 0 && <p className="tablo-count">영한 {ep.pairs}쌍 · 표현 {ep.expressions}개 · 단어 {ep.words}개</p>}<div className="tablo-actions"><a className="tablo-read" href={`/hey-tablo/in-your-dreams/${ep.number}`}>듣고 따라 읽기 →</a>{audio[String(ep.number)] && <a href={`https://open.spotify.com/episode/${audio[String(ep.number)].episodeId}`} target="_blank" rel="noopener noreferrer">Spotify로 듣기 ↗</a>}</div><p className="tablo-date">{ep.updatedAt} 업데이트</p></article>)}</section><footer>공식 채널과 별개의 개인 학습 노트입니다.</footer></main>;
+}

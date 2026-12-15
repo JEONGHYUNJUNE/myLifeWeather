@@ -1,3 +1,4 @@
+import ShowTabs from './ShowTabs';
 import type { Metadata } from 'next';
 import episodes from '@/data/hey-tablo/episodes.json';
 import './study.css';
@@ -16,7 +17,7 @@ export default function HeyTabloPage() {
       <p className="tablo-intro">듣던 곳부터, 한 문장씩.<br/>듣고 따라 읽고, 기억할 표현은 내 단어장에.</p>
       <p className="tablo-schedule">매주 화요일 오전 11시 · 새 회차 확인</p>
     </header>
-    <nav className="show-tabs" aria-label="팟캐스트 선택"><a aria-current="page" href="/hey-tablo">Hey Tablo</a><a href="/hey-tablo/minasue-way">minasue way</a></nav>
+    <ShowTabs current="/hey-tablo" />
     <div className="tablo-list-tools"><a className="tablo-refresh" href="/hey-tablo/my-notes">내 단어장</a><RefreshButton /></div>
     <section aria-label="에피소드 목록" className="tablo-episodes">{sorted.map((ep,i) => <article key={ep.number}>
       <div className="tablo-card-top"><span>EP. {ep.number}</span>{i===0 && <span className="tablo-badge">NEW</span>}</div>

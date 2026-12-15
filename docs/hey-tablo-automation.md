@@ -167,3 +167,15 @@ python3 scripts/import-hey-tablo.py --source /absolute/path/to/bundle --episode 
 - 공통 따라 읽기·위치 저장·개인 노트·전체 복사를 연결했다. 기존 Spotify 회차 연결 및 timestampVerified=false 유지. HTML 저장 버튼은 추가하지 않았다.
 - 390px 모바일 iframe 가로 넘침 없음. 56:37 문장 선택→수동 재생→일시정지, 현재 구간 강조, 56:46 위치와 번역 숨김 새로고침 복원, 검색 결과 및 전체 자료 복사 성공 상태를 확인했다. 복사문 76,002자에 모든 영한 구간과 마지막 인사가 포함된다. 테스트 34개와 프로덕션 빌드 통과.
 - 생성 HTML의 Supabase 번들에 있는 문자열 끝 공백은 동일한 값의 이스케이프 표기로 바꿔 diff whitespace 검사를 통과시켰다.
+
+## In Your Dreams with Owen Thiele (2026-12-16)
+
+- 사용자 요청으로 세 번째 팟캐스트를 추가했다. 목록 `/hey-tablo/in-your-dreams`, 첫 학습 노트 `/hey-tablo/in-your-dreams/1`. 숫자 1은 사이트 등록 순서이며 공식 회차 번호가 아니다. 주간 자동화 대상은 변경하지 않는다.
+- 공식 YouTube `9HDWD60WGzk`, 2026-12-11 공개 `I'm out of body with Sara Boustany and Kristina Bogic`. Spotify 공식 회차 `23QpW1R4B3GyJOGqHv9O3r`에서 같은 제목 확인.
+- 사용자 제공 Tactiq 자막 전체를 기준으로 영한 읽기 구간 217개, 목차 40개, 표현·단어 각 15개, 창작 예문과 번역, 영한 요약, 퀴즈 5개. 시작부터 73:13.639의 마지막 징글까지 포함한다. 모든 읽기 구간과 학습 항목의 시각을 제공 자막 시각과 검사했다. 광고, 가려진 말, 불명확한 발언을 표시하며 실제 음성 대조를 주장하지 않는다.
+- 번들: checkout 형제 `In-Your-Dreams-Ep1`의 source.txt, blocks.json, translations.tsv, clean.py, pairs.tsv, learning.tsv, build.py, aligned.json, learning.json, HTML/TXT. importer 호환 입력명은 Hey-Tablo-Ep1-*이며 공개 출력은 `public/in-your-dreams/ep-1.*`이다.
+- importer의 `--show in-your-dreams --show-title 'In Your Dreams with Owen Thiele'` 지원. 공통 프로그램 탭, Next route의 파일 추적, 내 단어장의 출처 이름과 회차 링크 허용 경로를 추가했다. 다른 프로그램의 회차 HTML은 변경하지 않는다.
+- HTML 다운로드 버튼은 추가하지 않고 기존 전체 복사·따라 읽기·번역 숨김·검색·단어장 저장 진입을 적용했다. 교정 메모는 하단 접기 안에 유지한다.
+- 390px 목록/본문 가로 넘침 없음, 32:47 구간과 마지막 징글의 문장 탭 이동, 일시정지, 32:56 새로고침 복원, 번역 숨김 복원, 검색 결과, 30개 단어장 저장 버튼, 복사 완료 표시 및 마지막 줄까지 포함된 복사 텍스트를 확인했다. 새 로그인이나 개인 데이터 저장은 검수 중 수행하지 않았다.
+- Spotify 내장 플레이어가 검수 브라우저에서 지역 제한을 표시했다. 외부 회차 링크와 수동 모드를 유지하고 timestampVerified는 false로 둔다. Spotify 실제 재생·음성 정렬·모바일 앱 동작은 미검증이다.
+- `npm test` 34개 및 `npm run build` 통과. 공개 배포 성공 여부는 커밋의 Vercel 상태와 실 URL로 별도 확인한다.

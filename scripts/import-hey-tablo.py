@@ -13,7 +13,7 @@ parser.add_argument('--description',required=True)
 parser.add_argument('--video-id',required=True)
 parser.add_argument('--updated-at',required=True)
 parser.add_argument('--source-kind',choices=['user-provided','verified-summary'],required=True)
-parser.add_argument('--show', default='hey-tablo', choices=['hey-tablo','minasue-way'])
+parser.add_argument('--show', default='hey-tablo', choices=['hey-tablo','minasue-way','in-your-dreams'])
 parser.add_argument('--show-title', default='Hey Tablo')
 a=parser.parse_args()
 base='/hey-tablo' if a.show=='hey-tablo' else '/hey-tablo/'+a.show

@@ -45,5 +45,11 @@
     "timestampVerified": false,
     "verifiedAt": "2026-12-15",
     "verification": "공식 Spotify 51회 제목·챕터 확인. 실제 재생·시간 이동 미검증."
+  },
+  "52": {
+    "episodeId": "0kHgwHePmhKMMPE5KR0JEj",
+    "timestampVerified": false,
+    "verifiedAt": "2026-12-22",
+    "verification": "Official Spotify Ep.52 and YouTube descriptions match. Playback and audio alignment not verified."
   }
 }
